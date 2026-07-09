@@ -52,16 +52,16 @@ export default function FinancialView({ template }) {
       {
         label: 'Monthly Staff Salary Payouts',
         data: financials.monthlyExpenses.map(item => item.staff),
-        borderColor: '#8F7AFF',
-        backgroundColor: 'rgba(143, 122, 255, 0.1)',
+        borderColor: 'var(--primary)',
+        backgroundColor: 'rgba(var(--primary-rgb), 0.1)',
         fill: true,
         tension: 0.4
       },
       {
         label: 'Equipment Purchases',
         data: financials.monthlyExpenses.map(item => item.equipment),
-        borderColor: '#00D4FF',
-        backgroundColor: 'rgba(0, 212, 255, 0.1)',
+        borderColor: 'var(--accent-cyan)',
+        backgroundColor: 'rgba(var(--accent-cyan-rgb), 0.1)',
         fill: true,
         tension: 0.4
       }

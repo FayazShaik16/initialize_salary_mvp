@@ -2,32 +2,38 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --primary: #8F7AFF;
-  --primary-hover: #8644D7;
-  --accent-cyan: #00D4FF;
-  --accent-yellow: #FFD700;
-  --success: #24C856;
-  --error: #FF3B30;
-  --info: #64B5F6;
-  
-  /* Dark Premium Theme */
-  --bg-main: #0B0A11;
-  --bg-card: #141221;
-  --bg-hover: #1E1A33;
-  --text-primary: #FFFFFF;
-  --text-secondary: #9FA2B4;
-  --border: #2D2A3F;
-  --border-focus: #4F4B6E;
-  
-  --font: 'Outfit', sans-serif;
-  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.3);
-  --shadow-glow: 0 4px 30px rgba(143, 122, 255, 0.15);
-  
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 24px;
-  
-  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+ /* Primary token (One UI blue-cyan) */
+ --primary: #387AFF;
+ --primary-rgb: 56,122,255;
+ --primary-hover: #2F6FE6;
+
+ --secondary: #848487;
+ --accent-cyan: #00D4FF;
+ --accent-cyan-rgb: 0,212,255;
+ --accent-yellow: #FFD700;
+ --success: #24C856;
+ --error: #FF3B30;
+ --warning: #FFB400;
+ --info: #64B5F6;
+
+ /* Dark Mode tokens (default) - matches One UI dark guidelines */
+ --bg-main: #1F202E;
+ --bg-card: #292A3C;
+ --bg-hover: #17171A;
+ --text-primary: #FAFAFA;
+ --text-secondary: #B3B5C5;
+ --border: #3A3C52;
+ --border-focus: #4F4B6E;
+
+ --font: 'One UI Sans', 'Inter', system-ui, sans-serif;
+ --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.32);
+ --shadow-glow: 0 4px 30px rgba(var(--primary-rgb), 0.15);
+
+ --radius-sm: 4px;
+ --radius-md: 12px;
+ --radius-lg: 24px;
+
+ --transition: all 0.2s ease;
 }
 
 * {
@@ -90,7 +96,7 @@ body {
   justify-content: center;
   align-items: center;
   padding: 24px;
-  background: radial-gradient(circle at 10% 20%, rgba(143, 122, 255, 0.15) 0%, rgba(11, 10, 17, 1) 90%);
+  background: radial-gradient(circle at 10% 20%, rgba(var(--primary-rgb), 0.12) 0%, rgba(17, 17, 23, 1) 90%);
 }
 
 .auth-card, .wizard-card {
@@ -163,7 +169,7 @@ h3 {
 .form-input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 2px rgba(143, 122, 255, 0.2);
+  box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.18);
 }
 
 .form-input.is-invalid {
@@ -200,7 +206,7 @@ h3 {
 .btn:hover {
   background-color: var(--primary-hover);
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(143, 122, 255, 0.4);
+  box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.32);
 }
 
 .btn:active {
@@ -268,7 +274,7 @@ h3 {
 
 .selection-card.selected {
   border-color: var(--primary);
-  background-color: rgba(143, 122, 255, 0.05);
+  background-color: rgba(var(--primary-rgb), 0.05);
   box-shadow: var(--shadow-glow);
 }
 
@@ -386,11 +392,11 @@ h3 {
 
 .user-role-badge {
   font-size: 10px;
-  background: rgba(143, 122, 255, 0.15);
+  background: rgba(var(--primary-rgb), 0.14);
   color: var(--primary);
   padding: 2px 8px;
   border-radius: 20px;
-  border: 1px solid rgba(143, 122, 255, 0.3);
+  border: 1px solid rgba(var(--primary-rgb), 0.22);
   display: inline-block;
   margin-top: 2px;
 }
@@ -455,8 +461,8 @@ h3 {
 
 .nav-item.active button, .nav-item.active a {
   color: var(--text-primary);
-  background-color: rgba(143, 122, 255, 0.15);
-  border: 1px solid rgba(143, 122, 255, 0.2);
+  background-color: rgba(var(--primary-rgb), 0.14);
+  border: 1px solid rgba(var(--primary-rgb), 0.18);
 }
 
 .nav-item.active i {
@@ -668,7 +674,7 @@ tr:hover td {
 .recent-icon {
   width: 36px;
   height: 36px;
-  background-color: rgba(143, 122, 255, 0.1);
+  background-color: rgba(var(--primary-rgb), 0.1);
   color: var(--primary);
   border-radius: 50%;
   display: flex;
@@ -722,7 +728,7 @@ tr:hover td {
 }
 
 .node rect {
-  fill: #1E1C2F;
+  fill: var(--bg-card);
   stroke: var(--border);
   stroke-width: 2px;
   rx: 12px;
@@ -998,7 +1004,7 @@ tr:hover td {
 .spinner {
   width: 50px;
   height: 50px;
-  border: 4px solid rgba(143, 122, 255, 0.1);
+  border: 4px solid rgba(var(--primary-rgb), 0.08);
   border-left-color: var(--primary);
   border-radius: 50%;
   animation: spinner-rot 1s linear infinite;

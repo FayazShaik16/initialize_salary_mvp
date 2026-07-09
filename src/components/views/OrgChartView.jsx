@@ -297,7 +297,7 @@ export default function OrgChartView({ user, template }) {
                     width="200"
                     height="70"
                     rx="12"
-                    fill="#151324"
+                    fill="var(--bg-card)"
                     stroke={strokeColor}
                     strokeWidth="2px"
                     style={{ transition: 'var(--transition)' }}
@@ -341,7 +341,7 @@ export default function OrgChartView({ user, template }) {
               <div className="profile-avatar-row">
                 <div style={{ 
                   width: '64px', height: '64px', borderRadius: '50%', 
-                  backgroundColor: 'rgba(143, 122, 255, 0.1)', display: 'flex', 
+                  backgroundColor: 'rgba(var(--primary-rgb), 0.12)', display: 'flex', 
                   alignItems: 'center', justifyContent: 'center', color: 'var(--primary)',
                   border: '2px solid var(--primary)'
                 }}>

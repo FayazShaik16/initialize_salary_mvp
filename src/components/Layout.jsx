@@ -132,7 +132,7 @@ export default function Layout({ children, user, activeView, onNavigate, onLogou
           ) : (
             <div className="user-avatar" style={{ 
               width: '40px', height: '40px', borderRadius: '50%', 
-              backgroundColor: 'rgba(143, 122, 255, 0.1)', display: 'flex', 
+              backgroundColor: 'rgba(var(--primary-rgb), 0.1)', display: 'flex', 
               alignItems: 'center', justifyContent: 'center', color: 'var(--primary)',
               border: '2px solid var(--border)'
             }}>
