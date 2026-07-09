@@ -235,6 +235,40 @@ export default function Home() {
     setTimeout(() => window.location.reload(), 500);
   };
 
+  // Switch current demo user (quick role testing)
+  const handleSwitchUser = (email) => {
+    try {
+      const data = MockStore.loadData(template);
+      const found = (data && data.users && data.users.find(u => u.email === email)) || PREDEFINED_USERS.find(u => u.email === email);
+      if (!found) {
+        triggerToast('Selected user not found in mock data', 'error');
+        return;
+      }
+
+      const userObj = {
+        name: found.name,
+        email: found.email,
+        role: found.role,
+        department: found.department,
+        avatar: found.avatar,
+        since: found.since,
+        expiry: Date.now() + 24 * 60 * 60 * 1000
+      };
+
+      setCurrentUser(userObj);
+      setTemplate(found.template || template);
+      setOrgName(found.orgName || orgName);
+      localStorage.setItem('auth_user', JSON.stringify(userObj));
+      localStorage.setItem('user_role', found.role);
+
+      triggerToast(`Switched to ${found.name} (${found.role})`, 'info');
+      setActiveView('dashboard');
+    } catch (e) {
+      console.error('Switch user error', e);
+      triggerToast('Unable to switch user', 'error');
+    }
+  };
+
   const handleNavigation = async (view) => {
     setViewLoading(true);
     await new Promise(resolve => setTimeout(resolve, 600)); // 0.6s skeleton loader delay
@@ -590,6 +624,8 @@ export default function Home() {
       {authState === 'dashboard' && currentUser && (
         <Layout 
           user={currentUser} 
+          users={MockStore.loadData(template).users}
+          onSwitchUser={handleSwitchUser}
           activeView={activeView}
           onNavigate={handleNavigation}
           onLogout={handleLogout}

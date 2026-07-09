@@ -7,7 +7,7 @@ import {
   History, Settings, LogOut, RefreshCw, Menu, User 
 } from 'lucide-react';
 
-export default function Layout({ children, user, activeView, onNavigate, onLogout, onReset, orgName }) {
+export default function Layout({ children, user, users = [], activeView, onNavigate, onLogout, onReset, onSwitchUser, orgName }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   // Render navigation links based on user role
@@ -121,6 +121,22 @@ export default function Layout({ children, user, activeView, onNavigate, onLogou
         >
           <Menu size={20} color="var(--text-primary)" />
         </button>
+
+        {/* Quick user switcher for demo/testing */}
+        <div style={{ marginLeft: 12 }}>
+          <label className="sr-only">Switch user</label>
+          <select
+            value={user?.email || ''}
+            onChange={(e) => { const email = e.target.value; if (email && onSwitchUser) onSwitchUser(email); }}
+            className="user-switch-select"
+            aria-label="Switch user"
+            style={{ background: 'transparent', border: '1px solid var(--border)', padding: '6px', borderRadius: '8px' }}
+          >
+            {users.map(u => (
+              <option key={u.email} value={u.email}>{u.name} — {u.role}</option>
+            ))}
+          </select>
+        </div>
 
         <div className="user-profile-section">
           <div className="user-info">
