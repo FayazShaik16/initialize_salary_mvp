@@ -74,24 +74,25 @@ export default function FinancialView({ template }) {
     plugins: {
       legend: {
         position: 'top',
-        labels: { color: '#9FA2B4', font: { family: 'Outfit' } }
+        labels: { color: 'var(--text-secondary)', font: { family: 'Inter' } }
       },
       tooltip: {
-        backgroundColor: '#141221',
-        titleColor: '#FFF',
-        bodyColor: '#FFF',
-        borderColor: '#2D2A3F',
+        backgroundColor: 'var(--tooltip-bg)',
+        titleColor: 'var(--tooltip-text)',
+        bodyColor: 'var(--tooltip-text)',
+        borderColor: 'var(--border)',
         borderWidth: 1
       }
     },
+
     scales: {
       x: {
-        grid: { color: 'rgba(45, 42, 63, 0.3)' },
-        ticks: { color: '#9FA2B4' }
+        grid: { color: 'var(--border)' },
+        ticks: { color: 'var(--text-secondary)' }
       },
       y: {
-        grid: { color: 'rgba(45, 42, 63, 0.3)' },
-        ticks: { color: '#9FA2B4' }
+        grid: { color: 'var(--border)' },
+        ticks: { color: 'var(--text-secondary)' }
       }
     }
   };
@@ -102,8 +103,8 @@ export default function FinancialView({ template }) {
     datasets: [
       {
         data: [financials.totalSpent, financials.remaining],
-        backgroundColor: ['rgba(255, 59, 48, 0.8)', 'rgba(36, 200, 86, 0.8)'],
-        borderColor: ['#FF3B30', '#24C856'],
+        backgroundColor: ['rgba(239, 68, 68, 0.8)', 'rgba(16, 185, 129, 0.8)'],
+        borderColor: ['var(--error)', 'var(--success)'],
         borderWidth: 1
       }
     ]
@@ -115,7 +116,7 @@ export default function FinancialView({ template }) {
     plugins: {
       legend: {
         position: 'bottom',
-        labels: { color: '#9FA2B4', font: { family: 'Outfit' } }
+        labels: { color: 'var(--text-secondary)', font: { family: 'Inter' } }
       }
     }
   };

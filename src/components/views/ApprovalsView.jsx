@@ -41,7 +41,7 @@ export default function ApprovalsView({ user, template }) {
         particleCount: 150,
         spread: 80,
         origin: { y: 0.6 },
-        colors: ['#387AFF', '#00D4FF', '#FFD700', '#24C856']
+        colors: ['var(--primary)', 'var(--accent-cyan)', 'var(--accent-yellow)', 'var(--success)']
       });
     }
 

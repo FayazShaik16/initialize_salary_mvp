@@ -2,32 +2,36 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
- /* Primary token (One UI blue-cyan) */
- --primary: #387AFF;
- --primary-rgb: 56,122,255;
- --primary-hover: #2F6FE6;
+ /* Light / shadcn-like tokens */
+ --primary: #3B82F6; /* blue-500 (shadcn-like) */
+ --primary-rgb: 59,130,246;
+ --primary-hover: #2563EB;
 
- --secondary: #848487;
- --accent-cyan: #00D4FF;
- --accent-cyan-rgb: 0,212,255;
- --accent-yellow: #FFD700;
- --success: #24C856;
- --error: #FF3B30;
- --warning: #FFB400;
- --info: #64B5F6;
+ --muted: #F3F4F6; /* subtle neutral background */
+ --secondary: #64748B; /* slate-ish */
+ --accent-cyan: #06B6D4;
+ --accent-cyan-rgb: 6,182,212;
+ --accent-yellow: #FBBF24;
+ --success: #16A34A;
+ --error: #EF4444;
+ --warning: #F59E0B;
+ --info: #60A5FA;
 
- /* Dark Mode tokens (default) - matches One UI dark guidelines */
- --bg-main: #1F202E;
- --bg-card: #292A3C;
- --bg-hover: #17171A;
- --text-primary: #FAFAFA;
- --text-secondary: #B3B5C5;
- --border: #3A3C52;
- --border-focus: #4F4B6E;
+ /* Light mode tokens (default) */
+ --bg-main: #FFFFFF;
+ --bg-card: #FFFFFF;
+ --bg-hover: #F8FAFC;
+ --text-primary: #0F172A; /* near-black */
+ --text-secondary: #6B7280; /* muted slate */
+ --border: #E6E9EE; /* light border */
+ --border-focus: #CBD5E1;
 
- --font: 'One UI Sans', 'Inter', system-ui, sans-serif;
- --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.32);
- --shadow-glow: 0 4px 30px rgba(var(--primary-rgb), 0.15);
+ --tooltip-bg: rgba(15,23,42,0.96);
+ --tooltip-text: #FFFFFF;
+
+ --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+ --shadow-subtle: 0 2px 8px rgba(15, 23, 42, 0.06);
+ --shadow-glow: 0 8px 30px rgba(var(--primary-rgb), 0.08);
 
  --radius-sm: 4px;
  --radius-md: 12px;
@@ -96,7 +100,7 @@ body {
   justify-content: center;
   align-items: center;
   padding: 24px;
-  background: radial-gradient(circle at 10% 20%, rgba(var(--primary-rgb), 0.12) 0%, rgba(17, 17, 23, 1) 90%);
+  background: radial-gradient(circle at 10% 20%, rgba(var(--primary-rgb), 0.06) 0%, var(--bg-main) 90%);
 }
 
 .auth-card, .wizard-card {
@@ -582,7 +586,7 @@ table {
 }
 
 th {
-  background-color: rgba(20, 18, 33, 0.6);
+  background-color: var(--muted);
   color: var(--text-secondary);
   font-weight: 600;
   padding: 16px 24px;
@@ -1024,7 +1028,7 @@ tr:hover td {
   padding: 48px;
   border: 1px dashed var(--border);
   border-radius: var(--radius-md);
-  background-color: rgba(20, 18, 33, 0.3);
+  background-color: var(--muted);
 }
 
 .empty-state i {

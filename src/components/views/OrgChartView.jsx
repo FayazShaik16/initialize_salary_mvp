@@ -206,7 +206,7 @@ export default function OrgChartView({ user, template }) {
         margin: 5,
         filename: `${template}_org_chart.pdf`,
         image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, backgroundColor: '#0B0A11', useCORS: true },
+        html2canvas: { scale: 2, backgroundColor: 'var(--bg-main)', useCORS: true },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
       };
 
